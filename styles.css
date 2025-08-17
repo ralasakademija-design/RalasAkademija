@@ -1,0 +1,78 @@
+/* RALAS — minimalan, čist dizajn */
+:root{
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --primary: #60a5fa;
+  --primary-strong: #3b82f6;
+  --shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.section{padding:72px 0}
+.section-alt{background:#fafafa}
+h1,h2,h3{line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:20px}
+p{margin:0 0 16px}
+.muted{color:var(--muted)}
+.accent{color:var(--primary-strong)}
+
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .brand-name{font-weight:700;letter-spacing:1px}
+.logo{height:32px;width:auto}
+.nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+.nav a{color:var(--text);text-decoration:none;font-weight:500}
+.nav a:hover{opacity:.75}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);padding:8px 10px;border-radius:10px}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.grid-3{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.pricing{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+.price{font-size:28px;font-weight:700;margin:8px 0 14px}
+.price span{font-size:14px;font-weight:500;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;color:#111;background:#eef2ff;padding:6px 10px;border-radius:999px;border:1px solid var(--border);margin-bottom:8px}
+.badge.popular{background:#e0f2fe}
+.badge.master{background:#dbeafe}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;border:1px solid var(--primary-strong);text-decoration:none;font-weight:600;cursor:pointer;transition:.2s}
+.btn.block{width:100%}
+.btn.small{padding:8px 12px;font-weight:500}
+.btn-primary{background:var(--primary);color:#111}
+.btn-primary:hover{background:var(--primary-strong)}
+.btn-outline{background:#fff;color:#111}
+.btn-outline:hover{background:#f3f4f6}
+
+.form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .form-control{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+input,select,textarea{border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-strong);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+
+.site-footer{border-top:1px solid var(--border);padding:24px 0;background:#fff}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer-inner nav{display:flex;gap:14px}
+.footer-inner a{color:var(--text);text-decoration:none}
+
+.alert{padding:14px;border:1px dashed var(--border);border-radius:12px;background:#fff}
+
+@media (max-width:960px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .pricing{grid-template-columns:1fr 1fr}
+  .form .form-row{grid-template-columns:1fr}
+}
+
+@media (max-width:600px){
+  .grid-3{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .nav ul{display:none}
+  .nav-toggle{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:12px;padding:12px 0}
+}

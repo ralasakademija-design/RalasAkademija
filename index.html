@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RALAS Akademija — Edit & Kodiranje</title>
+  <meta name="description" content="Ralas — online akademija za video editing i kodiranje. Kursevi, mentorstvo i karijerna podrška.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Identity Services (zameniti CLIENT_ID) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Ralas Logo" class="logo" />
+      <span class="brand-name">RALAS</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-toggle" id="navToggle" aria-label="Otvorite meni">☰</button>
+      <ul id="navMenu">
+        <li><a href="index.html#pocetna">Početna</a></li>
+        <li><a href="index.html#kursevi">Kursevi</a></li>
+        <li><a href="index.html#planovi">Planovi</a></li>
+        <li><a href="casovi.html">Časovi</a></li>
+        <li><a href="#" id="loginBtn">Prijava</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main>
+    <section id="pocetna" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Uči <span class="accent">edit</span> i <span class="accent">kodiranje</span> — izgradi karijeru sa RALAS-om</h1>
+          <p>Praktični kursevi, mentorstvo i realni projekti. Kreni od nule ili napreduj do profesionalca.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="index.html#planovi">Pogledaj planove</a>
+            <a class="btn btn-outline" href="casovi.html">Vidi časove</a>
+          </div>
+          <div class="alert" id="signinInfo">
+            <strong>Prijava Google nalogom:</strong> besplatno za nas (potreban je samo Google CLIENT_ID).<br/>
+            U fajlu <code>script.js</code> postavi <code>GOOGLE_CLIENT_ID</code> na tvoj ID iz Google Cloud konzole.
+          </div>
+        </div>
+        <div class="hero-card card">
+          <h3>Brza prijava</h3>
+          <div id="g_id_onload"
+              data-client_id="YOUR_GOOGLE_CLIENT_ID"
+              data-context="signin"
+              data-callback="onGoogleSignIn"
+              data-auto_prompt="false">
+          </div>
+          <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline"
+               data-text="signin_with" data-shape="rectangular" data-logo_alignment="left"></div>
+          <div style="margin-top:10px">
+            <button class="btn btn-outline small" id="mockLogin">Probaj bez Google-a (demo)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kursevi" class="section">
+      <div class="container">
+        <h2>Kursevi koji ulaze u RALAS</h2>
+        <div class="grid-3">
+          <article class="card"><h3>Osnove Video Editinga</h3><p>Timeline, rezanje, efekti, muzika, titlovi i eksport.</p></article>
+          <article class="card"><h3>Napredni Editing & Motion</h3><p>Color grading, chroma key, sound design, animacije.</p></article>
+          <article class="card"><h3>Web Development Osnove</h3><p>HTML, CSS, JavaScript i responzivan dizajn.</p></article>
+          <article class="card"><h3>Git & GitHub</h3><p>Verzionisanje koda i timski rad na projektima.</p></article>
+          <article class="card"><h3>Portfolio & Freelance</h3><p>Izrada portfolija i dolazak do prvih klijenata.</p></article>
+          <article class="card"><h3>Mini aplikacije & automatizacija</h3><p>Skripte i alati koji ubrzavaju rad.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planovi" class="section section-alt">
+      <div class="container">
+        <h2>Planovi</h2>
+        <div class="pricing">
+          <div class="card"><div class="badge">Početni</div><h3>Ralas Start</h3><p class="price">20€ <span>/ mesečno</span></p></div>
+          <div class="card"><div class="badge popular">Srednji</div><h3>Ralas Pro</h3><p class="price">40€ <span>/ mesečno</span></p></div>
+          <div class="card"><div class="badge">VIP</div><h3>Ralas Elite</h3><p class="price">70€ <span>/ mesečno</span></p></div>
+          <div class="card"><div class="badge master">Profesionalac</div><h3>Ralas Master</h3><p class="price">100€ <span>/ mesečno</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container">
+        <h2>Kontakt & Prijava</h2>
+        <form class="card form" onsubmit="event.preventDefault(); alert('Hvala! Javićemo se uskoro.');">
+          <div class="form-row">
+            <div class="form-control"><label for="name">Ime i prezime</label><input id="name" type="text" required /></div>
+            <div class="form-control"><label for="email">Email</label><input id="email" type="email" required /></div>
+          </div>
+          <div class="form-control"><label for="plan">Plan</label>
+            <select id="plan"><option>Ralas Start — 20€</option><option>Ralas Pro — 40€</option>
+            <option>Ralas Elite — 70€</option><option>Ralas Master — 100€</option></select></div>
+          <div class="form-control"><label for="msg">Poruka</label><textarea id="msg" rows="5"></textarea></div>
+          <button class="btn btn-primary" type="submit">Pošalji</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> RALAS Akademija. Sva prava zadržana.</p>
+    <nav>
+      <a href="index.html#pocetna">Početna</a>
+      <a href="index.html#kursevi">Kursevi</a>
+      <a href="index.html#planovi">Planovi</a>
+      <a href="casovi.html">Časovi</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>

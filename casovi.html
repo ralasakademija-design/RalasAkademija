@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RALAS — Časovi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Ralas Logo" class="logo" />
+      <span class="brand-name">RALAS</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-toggle" id="navToggle" aria-label="Otvorite meni">☰</button>
+      <ul id="navMenu">
+        <li><a href="index.html#pocetna">Početna</a></li>
+        <li><a href="index.html#kursevi">Kursevi</a></li>
+        <li><a href="index.html#planovi">Planovi</a></li>
+        <li><a href="casovi.html">Časovi</a></li>
+        <li><a href="#" id="loginBtn">Prijava</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Časovi</h2>
+        <div id="locked" class="card" style="display:none">
+          <h3>Potrebna je prijava</h3>
+          <p class="muted">Prijavi se Google nalogom da vidiš i preuzmeš lekcije.</p>
+          <div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID" data-context="signin" data-callback="onGoogleSignIn" data-auto_prompt="false"></div>
+          <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="signin_with" data-shape="rectangular" data-logo_alignment="left"></div>
+          <div style="margin-top:10px"><button class="btn btn-outline small" id="mockLogin2">Probaj bez Google-a (demo)</button></div>
+        </div>
+        <div id="unlocked" class="card" style="display:none">
+          <h3>Tvoje lekcije (PDF)</h3>
+          <p class="muted">Starter paket od 10 PDF-ova o editingu i programiranju.</p>
+          <ul>
+            <li><a href="assets/lessons/lekcija-01.pdf" download>Lekcija 01</a></li>
+<li><a href="assets/lessons/lekcija-02.pdf" download>Lekcija 02</a></li>
+<li><a href="assets/lessons/lekcija-03.pdf" download>Lekcija 03</a></li>
+<li><a href="assets/lessons/lekcija-04.pdf" download>Lekcija 04</a></li>
+<li><a href="assets/lessons/lekcija-05.pdf" download>Lekcija 05</a></li>
+<li><a href="assets/lessons/lekcija-06.pdf" download>Lekcija 06</a></li>
+<li><a href="assets/lessons/lekcija-07.pdf" download>Lekcija 07</a></li>
+<li><a href="assets/lessons/lekcija-08.pdf" download>Lekcija 08</a></li>
+<li><a href="assets/lessons/lekcija-09.pdf" download>Lekcija 09</a></li>
+<li><a href="assets/lessons/lekcija-10.pdf" download>Lekcija 10</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> RALAS Akademija. Sva prava zadržana.</p>
+    <nav>
+      <a href="index.html#pocetna">Početna</a>
+      <a href="index.html#kursevi">Kursevi</a>
+      <a href="index.html#planovi">Planovi</a>
+      <a href="casovi.html">Časovi</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
